@@ -1,62 +1,83 @@
-import numpy as np
-import matplotlib.pyplot as plt
+from Models.ideal import simular_lancamento_ideal
+from Models.linear_drag import simular_lancamento_arrasto_linear
 
 # Parâmetros do Lançamento Oblíquo
 
-V0 = 100 # Em m/s
-ângulo = 45 # Em graus
-g = 9.81 # Em m/s^2
-Sx_0 = 20 # Em metros
-Sy_0 = 10 # Em metros
+dt = 0.00005 # Passo temporal em segundos
 
-# Calcular os componentes da velociade inicial
+print("\n=== SIMULADOR DE LANÇAMENTO DE PROJÉTEIS ===")
 
-Vx = V0 * np.cos(np.radians(ângulo))
-Vy = V0 * np.sin(np.radians(ângulo))
+print("\nEscolha o modelo físico:")
+print("1 - Lançamento ideal(sem resistência do ar)")
+print("2 - Arrasto linear")
+print("3 - Arrasto quadrático(em desenvolvimento)")
 
-# Inserir resistência do ar depois
+modelo = input("\nDigite o número do modelo desejado: ")
 
-# Calcular o tempo de voo
+print("\n--- Condições iniciais ---")
 
-t_impacto = (Vy + np.sqrt(Vy**2 + 2 * g * Sy_0)) / g
+print(
+    "\nVelocidade inicial (m/s): "
+    "módulo da velocidade com que o projétil "
+    "começa seu movimento."
+)
+V0 = float(input("Velocidade inicial: "))
 
-tempo = np.linspace(0, t_impacto, 1001)
+print(
+    "\nÂngulo do Lançamento(Em graus): "
+    "Ângulo com que o projétil será lançado"
+)
 
-# Calcular a posição horizontal e vertical do projétil ao longo do tempo
+ângulo = float(input("Digite o ângulo de lançamento: "))
 
-S_x = Sx_0 + Vx*tempo
-S_y = Sy_0 + Vy*tempo - (g*tempo**2)/2
-V_y= Vy - g*tempo
-alcance = S_x[-1] - Sx_0
 
-# Mostar matriz de informações
+print(
+    "\nAceleração gravitacional (m/s²): "
+"Módulo da aceleração gravitacional local. "
+"Considere um valor positivo."
+)
+g = float(input("Gravidade: "))
 
-print("Velocidade horizontal(m/s): ", Vx)
-print("Velocidade vertical inicial(m/s): ", Vy)
-print("Altura máxima: ", np.max(S_y))
-print("Alcance horizontal: ", alcance)
+print(
+    "\nPosição Horizontal: "
+    "Posição Horizontal em que o projétil "
+    "começa seu movimento."
+)
 
-# Mostar gráfico da trajetória do projétil
-fig, ax = plt.subplots(3, 1,figsize=(14, 8))
+Sx_0 = float(input("Posição Horizontal: "))
 
-ax[0].plot(S_x, S_y)
-ax[0].set_title("Trajetória do projétil")
-ax[0].set_xlabel("Posição horizontal (m)")
-ax[0].set_ylabel("Posição vertical (m)")
+print(
+    "\nAltura inicial: "
+    "Altura em que o projétil começa seu "
+    "movimento."
+)
 
-ax[1].plot(tempo, V_y)
-ax[1].set_title("Velocidade vertical do projétil ao longo do tempo")
-ax[1].set_xlabel("Tempo (s)")
-ax[1].set_ylabel("Velocidade vertical (m/s)")
+Sy_0 = float(input("Altura inicial: "))
 
-ax[2].plot(tempo, S_x)
-ax[2].set_title("Posição horizontal do projétil ao longo do tempo")
-ax[2].set_xlabel("Tempo (s)")
-ax[2].set_ylabel("Posição horizontal (m)")
+print(
+    "\nMassa do projétil: "
+    "Massa do projétil a ser lançado"
+)
 
-ax[0].grid()
-ax[1].grid()
-ax[2].grid()
+m = float(input("Massa do projétil: "))
 
-plt.tight_layout()
-plt.show()
+if modelo == "1":
+    simular_lancamento_ideal(V0, ângulo, g, Sx_0, Sy_0, m)
+
+elif modelo == "2":
+
+    print(
+        "\nCoeficiente de Arrasto Linear: "
+        "constante de proporcionalidade entre a força de "
+        "resistência do fluido e a velocidade do objeto.\n"
+        "Seu valor depende do fluido, da geometria e das "
+        "dimensões do projétil.\n"
+        "Neste modelo, considere um valor positivo."
+    )
+
+    b = float(input("Coeficiente de Arrasto Linear: "))
+
+    simular_lancamento_arrasto_linear(V0, ângulo, g, Sx_0, Sy_0, b, m, dt)
+
+else:
+    print("Opção inválida.")

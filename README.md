@@ -1,56 +1,119 @@
 # Projectile Motion Simulator
 
-A Python-based computational physics project focused on simulating and analyzing projectile motion through numerical computation and scientific visualization.
+A computational physics project developed in Python to simulate, analyze, and compare projectile motion under different physical models.
+
+The project explores analytical mechanics, numerical integration methods, energy analysis, and scientific visualization.
 
 ## Overview
 
-This project implements an ideal projectile motion model, considering constant gravitational acceleration and neglecting air resistance.
+The simulator investigates projectile motion under different physical assumptions, progressively increasing the complexity of the mathematical models.
 
-The simulation calculates the projectile's horizontal and vertical positions over time using NumPy and presents the results through scientific visualizations with Matplotlib.
+The current implementation includes:
 
-## Physical Model
+- Ideal projectile motion, neglecting air resistance.
+- Projectile motion with linear air resistance.
 
-The current implementation uses the equations:
+The project aims to investigate how different physical models affect the projectile's trajectory, velocity, flight time, horizontal range, and mechanical energy.
 
-- Horizontal position:
-  \(x(t) = x_0 + v_0\cos(\theta)t\)
+## Physical Models
 
-- Vertical position:
-  \(y(t) = y_0 + v_0\sin(\theta)t - \frac{1}{2}gt^2\)
+### 1. Ideal Projectile Motion
 
-The simulation also determines the projectile's flight time and horizontal range.
+The ideal model assumes constant gravitational acceleration and neglects air resistance.
+
+The governing equations are:
+
+**Horizontal position:**
+
+\[
+x(t) = x_0 + v_{0x}t
+\]
+
+**Vertical position:**
+
+\[
+y(t) = y_0 + v_{0y}t - \frac{1}{2}gt^2
+\]
+
+This model provides an analytical reference for validating the numerical methods used in more complex simulations.
+
+### 2. Linear Air Resistance
+
+The linear drag model considers a resistive force proportional to the projectile's velocity:
+
+\[
+\vec{F}_d = -b\vec{v}
+\]
+
+Where:
+
+- \(b\) is the linear drag coefficient.
+- \(\vec{v}\) is the velocity vector.
+
+The equations of motion are:
+
+\[
+\frac{dv_x}{dt} = -\frac{b}{m}v_x
+\]
+
+\[
+\frac{dv_y}{dt} = -g-\frac{b}{m}v_y
+\]
+
+The model includes both analytical solutions and numerical approximations using the Explicit Euler method.
+
+This allows direct comparison between analytical and numerical results, as well as investigation of numerical errors.
+
+## Energy Analysis
+
+The simulator evaluates the projectile's mechanical energy throughout its motion.
+
+The implemented quantities include:
+
+- Kinetic energy.
+- Gravitational potential energy.
+- Mechanical energy.
+- Dissipated energy in the presence of air resistance.
+
+The ideal model is used to investigate mechanical energy conservation, while the linear drag model demonstrates mechanical energy dissipation due to resistive forces.
 
 ## Technologies
 
 - Python
 - NumPy
 - Matplotlib
+- SciPy
 
 ## Current Features
 
 - Configurable initial velocity and launch angle.
 - Configurable initial position and gravitational acceleration.
-- Vectorized position calculations using NumPy.
-- Analytical calculation of impact time.
-- Projectile trajectory visualization.
-- Vertical velocity analysis.
-- Basic simulation results and physical parameters.
+- Configurable projectile mass.
+- Analytical solution for ideal projectile motion.
+- Analytical solution for linear air resistance.
+- Numerical integration using Explicit Euler.
+- Analytical and numerical result comparison.
+- Impact time calculation.
+- Velocity and trajectory analysis.
+- Mechanical energy analysis.
+- Scientific visualization.
 
 ## Roadmap
 
+- [ ] Implement quadratic air resistance.
+- [ ] Compare different physical models under equivalent initial conditions.
+- [ ] Expand energy analysis to all implemented models.
+- [ ] Investigate additional numerical integration methods, including Runge-Kutta.
 - [ ] Improve scientific visualization and result presentation.
-- [ ] Validate analytical results against numerical approximations.
-- [ ] Investigate numerical errors and time-step sensitivity.
-- [ ] Implement air resistance models.
-- [ ] Explore numerical integration methods, including Euler and Runge-Kutta.
+- [ ] Explore parameter sensitivity and physical model limitations.
 - [ ] Extend the simulation to three dimensions.
-- [ ] Explore SciPy for solving differential equations.
+- [ ] Explore more advanced numerical methods and scientific computing tools.
 
 ## Project Status
 
 Currently under development.
 
-This project is part of a broader exploration of scientific computing, numerical methods, and computational physics.
+This project is part of a broader exploration of computational physics, mathematical modeling, numerical methods, and engineering simulation.
 
 ---
 
